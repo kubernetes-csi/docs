@@ -10,7 +10,6 @@ spec:
   ports:
     - name: dummy
       port: 12345
-
 ---
 kind: StatefulSet
 apiVersion: apps/v1
@@ -27,7 +26,7 @@ spec:
       labels:
         app: csi-hostpath-snapshotter
     spec:
-      serviceAccount: csi-snapshotter
+      serviceAccountName: csi-snapshotter
       containers:
         - name: csi-snapshotter
           image: quay.io/k8scsi/csi-snapshotter:v0.4.1
